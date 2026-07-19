@@ -20,6 +20,8 @@ import CountUp from './components/CountUp';
 import SectionHeader from './components/SectionHeader';
 import SocialLinks from './components/SocialLinks';
 import { KhatimStar, StarDivider } from './components/Zellige';
+import GlazeWall from './components/GlazeWall';
+import MosaicIntro from './components/MosaicIntro';
 
 import aboutPortrait from './images/about/Khalil-web.jpg';
 const resumeFile = new URL('./images/about/Khalil_Fraj_CV.docx', import.meta.url).href;
@@ -62,7 +64,7 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState('');
   const [paletteIndex, setPaletteIndex] = useState(0);
-  const [typedText, setTypedText] = useState('');
+  const [wordIndex, setWordIndex] = useState(0);
   const [konamiVisible, setKonamiVisible] = useState(false);
 
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -182,43 +184,13 @@ export default function App() {
     document.head.appendChild(s2);
   }, []);
 
+  // Word-inlay rotator: role lines swap with a tile flip every few seconds.
   useEffect(() => {
     if (!isHome) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTypedText(t(TYPE_LINES[0]));
-      return undefined;
-    }
-
-    let lineIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-    let timerId = 0;
-
-    const lines = TYPE_LINES.map((k) => t(k));
-    const type = () => {
-      const line = lines[lineIndex];
-      if (!deleting) {
-        charIndex += 1;
-        setTypedText(line.slice(0, charIndex));
-        if (charIndex === line.length) {
-          deleting = true;
-          timerId = window.setTimeout(type, 2000);
-          return;
-        }
-      } else {
-        charIndex -= 1;
-        setTypedText(line.slice(0, charIndex));
-        if (charIndex === 0) {
-          deleting = false;
-          lineIndex = (lineIndex + 1) % lines.length;
-        }
-      }
-      timerId = window.setTimeout(type, deleting ? 36 : 62);
-    };
-
-    type();
-    return () => window.clearTimeout(timerId);
-  }, [isHome, t]);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = window.setInterval(() => setWordIndex((i) => (i + 1) % TYPE_LINES.length), 4000);
+    return () => window.clearInterval(id);
+  }, [isHome]);
 
   useEffect(() => {
     if (!isHome) return undefined;
@@ -376,22 +348,28 @@ export default function App() {
       </div>
 
       {isHome ? (<>
+      <MosaicIntro />
       <div id="main-content">
       <section id="hero" className="hero section">
-        <div className="hero-aurora" aria-hidden="true" />
+        <GlazeWall />
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="pill ha ha-1"><span className="pill-dot" aria-hidden="true" />{t('hero.badge')}</div>
-            <div className="eyebrow ha ha-2">{t('hero.eyebrow')}</div>
+            <div className="hero-ar ha ha-1" lang="ar" dir="rtl">خليل فرج</div>
+            <div className="hero-status ha ha-2"><KhatimStar size={12} /> {t('hero.badge')} · {t('hero.eyebrow')}</div>
             <h1 className="hero-title ha ha-3" dangerouslySetInnerHTML={{ __html: t('hero.title') }} />
             <p className="hero-lead ha ha-4">{t('hero.lead')}</p>
-            <div className="typewriter ha ha-5" aria-hidden="true"><span>{typedText}</span><span className="caret" /></div>
+            <div className="word-inlay ha ha-5" aria-hidden="true">
+              {TYPE_LINES.map((key, i) => (
+                <span key={key} className={`inlay-word ${i === wordIndex ? 'on' : ''}`}>{t(key)}</span>
+              ))}
+            </div>
             <div className="hero-actions ha ha-5">
               <a href="#projects" className="button primary">{t('hero.view')}</a>
               <a href="#contact" className="button ghost">{t('hero.touch')}</a>
               <a href={resumeFile} className="button ghost" download="Khalil_Fraj_CV.docx">{t('hero.resume')}</a>
             </div>
             <SocialLinks className="hero-socials ha ha-6" />
+            <StarDivider className="hero-divider ha ha-6" />
           </div>
         </div>
         <div className="hero-scroll" aria-hidden="true"><span>{t('hero.scroll')}</span><div className="hero-scroll-line" /></div>
