@@ -553,21 +553,21 @@ export default function App() {
               <p className="contact-intro">{t('contact.intro')}</p>
               <div className="contact-list">
                 <div className="contact-item">
-                  <div className="contact-ico" aria-hidden="true">✉</div>
+                  <div className="contact-ico" aria-hidden="true"><KhatimStar size={14} /></div>
                   <div>
                     <div className="contact-label">{t('contact.email')}</div>
                     <a href={`mailto:${SOCIAL_LINKS.email}`} className="contact-value">{SOCIAL_LINKS.email}</a>
                   </div>
                 </div>
                 <div className="contact-item">
-                  <div className="contact-ico" aria-hidden="true">📞</div>
+                  <div className="contact-ico" aria-hidden="true"><KhatimStar size={14} /></div>
                   <div>
                     <div className="contact-label">{t('contact.phone')}</div>
                     <a href="tel:+21620628396" className="contact-value">+216 20 628 396</a>
                   </div>
                 </div>
                 <div className="contact-item borderless">
-                  <div className="contact-ico" aria-hidden="true">📍</div>
+                  <div className="contact-ico" aria-hidden="true"><KhatimStar size={14} /></div>
                   <div>
                     <div className="contact-label">{t('contact.location')}</div>
                     <span className="contact-value">{t('contact.value.location')}</span>
@@ -577,11 +577,9 @@ export default function App() {
             </div>
 
             <form className="contact-form rv rv-d3" id="cform" onSubmit={handleSubmit}>
-              <div className="form-window">
-                <span className="window-dot red" />
-                <span className="window-dot yellow" />
-                <span className="window-dot green" />
-                <span className="window-title">{t('contact.form.title')}</span>
+              <div className="form-head">
+                <KhatimStar size={12} />
+                <span>{t('contact.form.title')}</span>
               </div>
 
               <label className="field">

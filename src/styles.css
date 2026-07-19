@@ -1090,77 +1090,75 @@ body.mosaic-fresh .ha { animation-play-state: paused; }
    ============================================================ */
 
 .contact-intro { margin: 0 0 var(--s-5); font-size: 0.95rem; }
-.contact-list { border-top: 1px solid var(--border); }
+.contact-list { border-top: 1px solid var(--hairline); }
 .contact-item {
   display: flex;
   align-items: center;
   gap: var(--s-3);
   padding: var(--s-3) 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--hairline);
 }
 .contact-item.borderless { border-bottom: 0; }
 .contact-ico {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--r-md);
-  border: 1.5px solid var(--border);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r);
+  border: 1px solid var(--hairline);
   display: grid;
   place-items: center;
-  color: var(--gold);
-  background: var(--card);
+  color: var(--glaze);
+  background: var(--glazed-white);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
   flex-shrink: 0;
 }
-.contact-label { margin-bottom: 3px; color: var(--text3); font: 0.6rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
-.contact-value { color: var(--text); transition: color var(--t-fast) ease; }
-a.contact-value:hover { color: var(--gold); }
+.contact-label { margin-bottom: 3px; color: var(--kohl-soft); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.contact-value { color: var(--kohl); transition: color var(--t-fast) ease; }
+a.contact-value:hover { color: var(--glaze); }
 
-.contact-form {
-  padding: var(--s-5);
-  transition: box-shadow var(--t-med) ease, border-color var(--t-med) ease;
-}
-.contact-form:hover,
-.contact-form:focus-within {
-  border-color: color-mix(in oklab, var(--gold) 25%, var(--border));
-  box-shadow: var(--shadow-lg);
-}
-.form-window {
+.contact-form { padding: var(--s-5); box-shadow: var(--shadow-tile-lg); }
+.form-head {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
   padding-bottom: 18px;
   margin-bottom: 26px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--glaze);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
-.window-dot { width: 11px; height: 11px; border-radius: var(--r-full); }
-.red { background: #ff5f57; }
-.yellow { background: #febc2e; }
-.green { background: #28c840; }
-.window-title { margin-left: 6px; color: var(--text3); font: 0.66rem/1 var(--mono); letter-spacing: 0.08em; }
 
 .field { display: block; margin-bottom: var(--s-3); }
-.field-label { display: block; margin-bottom: 6px; color: var(--text2); font-size: 0.78rem; }
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--kohl-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 .input {
   width: 100%;
   padding: 12px 14px;
-  border-radius: var(--r-md);
-  border: 1.5px solid var(--border);
-  background: var(--bg2);
-  color: var(--text);
+  border-radius: var(--r);
+  border: 1px solid var(--hairline-strong);
+  background: var(--plaster);
+  color: var(--kohl);
   outline: none;
   resize: none;
-  transition: border-color var(--t-fast) ease, background var(--t-fast) ease, box-shadow var(--t-fast) ease;
+  transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
 }
-.input::placeholder { color: var(--text3); }
-.input:focus {
-  border-color: var(--gold);
-  background: var(--bg3);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold) 14%, transparent);
-}
+.input::placeholder { color: var(--kohl-soft); opacity: 0.7; }
+.input:focus { border-color: var(--glaze); box-shadow: 3px 3px 0 var(--shadow-ink); }
 .submit { width: 100%; margin-top: 6px; }
 
 .form-status { margin: var(--s-3) 0 0; font-size: 0.85rem; }
-.form-status.success { color: var(--green); }
-.form-status.error { color: #ff7057; }
+.form-status.success { color: var(--glaze); }
+.form-status.error { color: #A03A2E; }
+[data-theme='dark'] .form-status.error { color: #E07B6C; }
 
 /* ============================================================
    Footer
