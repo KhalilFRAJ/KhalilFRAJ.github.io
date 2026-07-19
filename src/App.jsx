@@ -15,7 +15,6 @@ import {
   TYPE_LINES,
   SOCIAL_LINKS,
 } from './data/content';
-import { startGlobe, startSkillsGalaxy } from './lib/canvas';
 import CountUp from './components/CountUp';
 import SectionHeader from './components/SectionHeader';
 import SocialLinks from './components/SocialLinks';
@@ -120,8 +119,6 @@ export default function App() {
     }
   };
 
-  const aboutGlobeRef = useRef(null);
-  const skillsCanvasRef = useRef(null);
   const paletteInputRef = useRef(null);
 
   const filteredProjects = useMemo(() => {
@@ -267,16 +264,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!isHome) return undefined;
-    return startGlobe(aboutGlobeRef.current);
-  }, [isHome]);
-
-  useEffect(() => {
-    if (!isHome) return undefined;
-    return startSkillsGalaxy(skillsCanvasRef.current);
-  }, [isHome]);
-
-  useEffect(() => {
     if (paletteOpen) paletteInputRef.current?.focus();
   }, [paletteOpen]);
 
@@ -383,7 +370,10 @@ export default function App() {
             <div className="about-card rv-l">
               <div className="about-frame">
                 <img src={aboutPortrait} alt={t('about.portrait')} className="about-portrait" />
-                <canvas ref={aboutGlobeRef} className="about-globe" />
+                <div className="about-medallion" aria-hidden="true">
+                  <KhatimStar size={26} />
+                  <span>Tunis · 36.8°N 10.2°E</span>
+                </div>
               </div>
             </div>
 
@@ -407,15 +397,10 @@ export default function App() {
         <div className="container">
           <SectionHeader tag={t('skills.tag')} title={t('skills.title')} subtitle={t('skills.sub')} />
 
-          <div className="skills-canvas-wrap rv rv-d2">
-            <canvas ref={skillsCanvasRef} className="skills-canvas" />
-            <div className="skills-hint">{t('skills.hint')}</div>
-          </div>
-
           <div className="skills-grid rv rv-d3">
             {SKILL_GROUPS.map(([key, items]) => (
-              <div key={key} className="skill-card" onMouseMove={trackSpotlight}>
-                <div className="skill-name">{t(key)}</div>
+              <div key={key} className="skill-card tile shine">
+                <div className="skill-name"><KhatimStar size={10} /> {t(key)}</div>
                 <div className="skill-tags">
                   {items.map((item) => <span key={item} className="skill-tag">{item}</span>)}
                 </div>
