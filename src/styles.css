@@ -1352,12 +1352,38 @@ a.contact-value:hover { color: var(--glaze); }
 }
 .egg.show { opacity: 1; }
 
-.rv { opacity: 0; transform: translateY(28px); transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); }
-.rv-l { opacity: 0; transform: translateX(-24px); transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease); }
-.rv.v, .rv-l.v { opacity: 1; transform: translate(0); }
+/* Tile-lay reveal: rise + settle, like a tile being set in plaster */
+.rv { opacity: 0; transform: translateY(14px) scale(0.985); transition: opacity var(--t-slow) var(--ease-tile), transform var(--t-slow) var(--ease-tile); }
+.rv-l { opacity: 0; transform: translateX(-20px); transition: opacity var(--t-slow) var(--ease-tile), transform var(--t-slow) var(--ease-tile); }
+.rv.v, .rv-l.v { opacity: 1; transform: translate(0) scale(1); }
 .rv-d2 { transition-delay: 0.1s; }
 .rv-d3 { transition-delay: 0.2s; }
 .rv-d4 { transition-delay: 0.3s; }
+
+/* Route swap: brief fade-rise keyed on pathname */
+.route-fade { animation: route-in 0.24s var(--ease) both; }
+@keyframes route-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Scroll-driven enhancements where supported (Chromium/modern) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-head .section-title {
+      animation: title-unclip var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+    .star-divider .khatim {
+      animation: khatim-turn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes title-unclip {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(24px); }
+  to { clip-path: inset(0 0 -10% 0); transform: none; }
+}
+@keyframes khatim-turn { from { transform: rotate(0); } to { transform: rotate(90deg); } }
 
 /* ============================================================
    Keyframes
@@ -1416,5 +1442,6 @@ a.contact-value:hover { color: var(--glaze); }
   }
   .ha { opacity: 1; animation: none; }
   .rv, .rv-l { opacity: 1; transform: none; }
-  .hero-aurora { animation: none; }
+  .mosaic-intro { display: none; }
+  .section-head .section-title, .star-divider .khatim { animation: none; }
 }

@@ -343,7 +343,7 @@ export default function App() {
 
       {isHome ? (<>
       <MosaicIntro />
-      <div id="main-content">
+      <div id="main-content" className="route-fade">
       <section id="hero" className="hero section">
         <GlazeWall />
         <div className="container hero-grid">
@@ -611,7 +611,7 @@ export default function App() {
       </section>
       </div>
       </>) : (
-        <main id="main-content"><Outlet /></main>
+        <main id="main-content" className="route-fade" key={location.pathname}><Outlet /></main>
       )}
 
       <footer className="footer">
