@@ -19,6 +19,7 @@ import { startGlobe, startSkillsGalaxy } from './lib/canvas';
 import CountUp from './components/CountUp';
 import SectionHeader from './components/SectionHeader';
 import SocialLinks from './components/SocialLinks';
+import { KhatimStar, StarDivider } from './components/Zellige';
 
 import aboutPortrait from './images/about/Khalil-web.jpg';
 const resumeFile = new URL('./images/about/Khalil_Fraj_CV.docx', import.meta.url).href;
@@ -53,7 +54,7 @@ export default function App() {
   const { t, tp, lang, toggleLang } = useLang();
   const location = useLocation();
   const isHome = location.pathname === '/';
-  const [theme, setTheme] = useState(() => window.localStorage.getItem('portfolio-theme') || 'dark');
+  const [theme, setTheme] = useState(() => window.localStorage.getItem('portfolio-theme') || 'light');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('All');
   const [activeSection, setActiveSection] = useState('hero');
@@ -320,11 +321,14 @@ export default function App() {
 
   return (
     <>
-      <div className="app-bg" aria-hidden="true" />
       <div className="scroll-progress" role="progressbar" aria-valuenow={Math.round(scrollProgress)} aria-valuemin={0} aria-valuemax={100} aria-label="Page scroll progress"><div className="scroll-fill" style={{ width: `${scrollProgress}%` }} /></div>
 
       <nav className={`topbar ${scrollProgress > 1 ? 'scrolled' : ''}`} aria-label="Primary">
-        <a href="#hero" className="brand">KF<em>.</em></a>
+        <a href="#hero" className="brand">
+          <span className="brand-ar" lang="ar" dir="rtl">خليل فرج</span>
+          <span className="brand-sep" aria-hidden="true">·</span>
+          <span className="brand-latin">KHALIL FRAJ</span>
+        </a>
 
         <ul className="nav-links desktop-only">
           {NAV_LINKS.map(([id, key]) => (
@@ -633,6 +637,7 @@ export default function App() {
       )}
 
       <footer className="footer">
+        <div className="footer-watermark" aria-hidden="true" lang="ar" dir="rtl">خليل فرج</div>
         <div className="container footer-inner">
           <div>
             <div className="footer-title" dangerouslySetInnerHTML={{ __html: t('footer.title') }} />
@@ -678,7 +683,7 @@ export default function App() {
           <div className="palette-items">
             {commandItems.map((item, index) => (
               <button key={item.label} type="button" className={`palette-item ${index === paletteIndex ? 'selected' : ''}`} onMouseEnter={() => setPaletteIndex(index)} onClick={() => runCommand(item.target)}>
-                <span className="palette-item-icon">{item.icon}</span>
+                <KhatimStar size={10} className="palette-item-star" />
                 {item.label}
               </button>
             ))}
