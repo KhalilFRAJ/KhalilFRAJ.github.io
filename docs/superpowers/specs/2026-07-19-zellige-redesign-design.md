@@ -1,5 +1,15 @@
 # Zellige — Portfolio UI Redesign Design Spec
 
+> **Superseded 2026-07-19 by the Nocturne re-skin** (branch `redesign/nocturne`).
+> After reviewing the built Zellige design, the owner asked for "something more
+> elegant" and chose the dark-luxe direction. Nocturne keeps this spec's
+> structure, motion plumbing, and component inventory but replaces the surface
+> language: tokens become ink `#0E1116` / ivory `#EFEBE2` / champagne `#C8A96A`
+> (day-gallery light variant via `data-theme="light"`), display type becomes
+> Cormorant Garamond (Bricolage removed), hard offset shadows become soft
+> ambient ones, and ornament is reduced to a single faint khatim maker's mark
+> plus the Arabic name. GlazeWall and MosaicIntro were removed.
+
 **Date:** 2026-07-19
 **Scope:** Visual/UX overhaul of the React + Vite portfolio. All content, data files, i18n, routing, and form logic are preserved. This spec defines the design system, per-section treatments, motion language, and the small structural cleanups the redesign requires.
 
