@@ -79,6 +79,20 @@ Google Fonts `<link>` tags are removed from `index.html`; CSP `font-src` can dro
 - **Dot-nav:** dots become tiny squares (tiles); active = glaze fill + khatim tooltip marker.
 - **ProjectDetail page:** structural cleanup — inline `style` objects replaced with classes from the token system. Layout: header band (icon → replaced by a tile monogram, title, tags), then sections; architecture block in Spline Sans Mono on glazed panel; gallery as tile grid. All data access (`tp`, jsonld) unchanged.
 
+## Elevated execution (showpiece layer)
+
+Approved 2026-07-19 after spec review ("another level"). These raise the Zellige concept to award-site execution while keeping the zero-runtime-dependency and performance constraints.
+
+1. **Hero mosaic build-in** — on first visit per session, the hero assembles from a coarse grid of tile facets (staggered opacity/transform, then the overlay unmounts); headline and Arabic mark rise after. Guarded by `sessionStorage` and `prefers-reduced-motion` (skip → instant hero).
+2. **Interactive glaze wall** — the hero background is a faint SVG zellige lattice (~coarse grid of tile cells). Pointer proximity "glazes" nearby cells (fill/transform written directly to DOM in a rAF loop — no React re-renders, same pattern as the removed spotlight). On touch devices the wall shimmers ambiently instead. Paused when offscreen.
+3. **Scroll-driven choreography** — CSS scroll-driven animations (`animation-timeline: view()`) for section-header clip reveals and slow khatim divider rotation, with the existing IntersectionObserver `.rv` classes as the fallback for unsupporting browsers.
+4. **Tile-wipe route transitions** — View Transitions API (`document.startViewTransition`) with a diagonal tile-stagger wipe between home and project pages; fallback is the plain 200ms fade-rise.
+5. **Oversized two-tone section headers** — display type up to ~8–9vw, kohl fill with a glaze outlined echo; eyebrow set vertically beside the header on desktop.
+6. **Reactive lattice** — hovering a project tile makes neighboring pattern tiles respond (slight tilt + glaze), via one delegated pointer handler on the lattice.
+7. **Monumental footer** — full-bleed kohl band with a giant, low-contrast خليل فرج watermark behind the contact/footer content.
+
+Performance guardrails: transform/opacity only; pointer work rAF-throttled; ambient loops pause offscreen; everything honors reduced motion; still zero new runtime dependencies.
+
 ## Motion language
 
 - **Tile-lay reveal:** sections/tiles fade-rise 12px with a slight scale (0.985→1) and staggered delays, triggered by the existing IntersectionObserver (`.rv`/`.v` pattern retained, restyled).
