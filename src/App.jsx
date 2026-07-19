@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { useLang } from './contexts/LanguageContext';
@@ -18,7 +18,7 @@ import {
 import CountUp from './components/CountUp';
 import SectionHeader from './components/SectionHeader';
 import SocialLinks from './components/SocialLinks';
-import { KhatimStar, StarDivider } from './components/Zellige';
+import { KhatimStar, StarDivider, PatternTile } from './components/Zellige';
 import GlazeWall from './components/GlazeWall';
 import MosaicIntro from './components/MosaicIntro';
 
@@ -43,12 +43,19 @@ function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// Feeds the cursor-following spotlight on cards; writes CSS vars directly so
-// no React re-render happens on mouse move.
-function trackSpotlight(event) {
-  const rect = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+// Neighboring pattern tiles glow when a project tile is hovered; class
+// toggles on siblings, no React state involved.
+function siblingFillers(card) {
+  return [card.previousElementSibling, card.nextElementSibling]
+    .filter((el) => el && el.classList.contains('lattice-filler'));
+}
+function latticeGlow(event) {
+  const card = event.target.closest('.project-card');
+  if (card) siblingFillers(card).forEach((el) => el.classList.add('glow'));
+}
+function latticeUnglow(event) {
+  const card = event.target.closest('.project-card');
+  if (card) siblingFillers(card).forEach((el) => el.classList.remove('glow'));
 }
 
 export default function App() {
@@ -420,16 +427,20 @@ export default function App() {
             ))}
           </div>
 
-          <div className="project-grid rv rv-d3">
+          <div className="lattice rv rv-d3" onPointerOver={latticeGlow} onPointerOut={latticeUnglow}>
             {filteredProjects.map((project, index) => {
               const slug = project.slug;
               const imgs = tp(project, 'images');
               const featured = activeTab === 'All' && index === 0 && !project.comingSoon;
+              // Filler tiles complete rows on the 6-col grid: featured(4)+f2,
+              // then card pairs (3+3), with a f2+f1 pocket mid-lattice.
+              const fillers = activeTab === 'All'
+                ? { 0: ['f2'], 3: ['f2', 'f1'] }[index] || []
+                : [];
               return (
+                <Fragment key={slug}>
                 <article
-                  key={slug}
-                  className={`project-card ${featured ? 'featured' : ''} ${project.comingSoon ? 'coming-soon' : ''}`}
-                  onMouseMove={trackSpotlight}
+                  className={`project-card tile shine ${featured ? 'featured' : ''} ${project.comingSoon ? 'coming-soon' : ''}`}
                 >
                   <div className="project-mock">
                     {project.comingSoon && <div className="coming-soon-overlay"><span>{t('projects.coming')}</span></div>}
@@ -455,6 +466,12 @@ export default function App() {
                     <div className="project-tags">{project.tags.map((tag) => <span key={tag} className="project-badge">{tag}</span>)}</div>
                   </div>
                 </article>
+                {fillers.map((size, i) => (
+                  <div key={`${slug}-f${i}`} className={`lattice-filler ${size}`} aria-hidden="true">
+                    <PatternTile variant={(index + i) % 4} />
+                  </div>
+                ))}
+                </Fragment>
               );
             })}
           </div>
