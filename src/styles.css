@@ -973,50 +973,43 @@ body.mosaic-fresh .ha { animation-play-state: paused; }
    Timeline (formation + experience)
    ============================================================ */
 
+/* Courtyard timeline: hairline rail, khatim nodes on rotated tile squares */
 .timeline { margin-top: var(--s-7); position: relative; }
 .timeline::before {
   content: '';
   position: absolute;
-  left: 11px;
+  left: 13px;
   top: 0;
   bottom: 0;
   width: 1px;
-  background: linear-gradient(var(--gold), var(--blue), transparent);
+  background: var(--hairline-strong);
 }
 .timeline-item { position: relative; padding-left: var(--s-7); margin-bottom: var(--s-6); }
 .timeline-item:last-child { margin-bottom: 0; }
-.timeline-dot {
+.timeline-node {
   position: absolute;
   left: 0;
   top: 8px;
-  width: 22px;
-  height: 22px;
-  border-radius: var(--r-full);
-  border: 2px solid var(--gold);
-  background: var(--bg);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold) 8%, transparent);
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r);
+  background: var(--glazed-white);
+  color: var(--glaze);
+  transform: rotate(45deg);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
 }
-.timeline-dot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 8px;
-  height: 8px;
-  border-radius: var(--r-full);
-  background: var(--gold);
-}
+.timeline-node svg { transform: rotate(-45deg); }
 .timeline-card {
   position: relative;
   padding: var(--s-4) 28px;
   overflow: hidden;
-  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) ease, border-color var(--t-med) ease;
+  box-shadow: var(--shadow-tile);
+  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) ease;
 }
-.timeline-card:hover {
-  transform: translateX(4px);
-  border-color: color-mix(in oklab, var(--gold) 30%, var(--border));
-  box-shadow: var(--shadow-md);
-}
+.timeline-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--shadow-ink); }
 .timeline-card::before {
   content: '';
   position: absolute;
@@ -1024,11 +1017,11 @@ body.mosaic-fresh .ha { animation-play-state: paused; }
   top: 0;
   width: 3px;
   height: 100%;
-  background: linear-gradient(var(--gold), var(--blue));
+  background: var(--glaze);
 }
 .timeline-company { font-size: 1.25rem; margin-bottom: 3px; }
-.timeline-role { color: var(--gold); font: 0.68rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
-.timeline-period { margin-bottom: 12px; color: var(--text3); font: 0.65rem/1 var(--mono); }
+.timeline-role { color: var(--glaze); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
+.timeline-period { margin-bottom: 12px; color: var(--kohl-soft); font-family: var(--font-mono); font-size: 11px; }
 .timeline-copy { margin: 0 0 14px; font-size: 0.85rem; }
 
 /* ============================================================
@@ -1060,31 +1053,37 @@ body.mosaic-fresh .ha { animation-play-state: paused; }
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+.cert-front { box-shadow: var(--shadow-tile); }
 .cert-back {
   transform: rotateY(180deg);
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--bg3);
-  border-color: color-mix(in oklab, var(--gold) 25%, transparent);
+  background: var(--glaze);
+  border-color: var(--glaze-deep);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-tile);
 }
-.cert-ico { font-size: 1.8rem; margin-bottom: 14px; }
-.cert-issuer { color: var(--gold); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+.cert-ico { margin-bottom: 14px; color: var(--glaze); }
+.cert-issuer { color: var(--glaze); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
 .cert-title { font-size: 1.06rem; margin-bottom: var(--s-2); }
 .cert-copy { flex: 1; margin: 0; font-size: 0.82rem; }
+/* Saffron marks the verified badge — the section's single warm accent */
 .cert-badge {
   margin-top: var(--s-3);
   width: fit-content;
   padding: 5px 12px;
-  border-radius: var(--r-full);
-  border: 1px solid rgba(74, 222, 128, 0.3);
-  color: var(--green);
-  font: 0.6rem/1 var(--mono);
+  border-radius: var(--r);
+  border: 1px solid var(--saffron);
+  color: var(--kohl);
+  background: var(--glazed-white);
+  font-family: var(--font-mono);
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.cert-back-ico { font-size: 2.2rem; margin-bottom: 12px; }
-.cert-back-copy { color: var(--text2); line-height: 1.7; }
+.cert-back-ico { margin-bottom: 12px; color: var(--on-accent); }
+.cert-back-copy { color: var(--on-accent); line-height: 1.7; }
 
 /* ============================================================
    Contact

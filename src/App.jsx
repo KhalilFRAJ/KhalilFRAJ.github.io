@@ -485,7 +485,7 @@ export default function App() {
           <div className="timeline">
             {FORMATION.map((item, index) => (
               <div key={item.degree} className={`timeline-item rv ${index === 1 ? 'rv-d2' : ''}`}>
-                <div className="timeline-dot" />
+                <div className="timeline-node" aria-hidden="true"><KhatimStar size={14} /></div>
                 <article className="timeline-card">
                   <div className="timeline-company">{item.degree}</div>
                   <div className="timeline-role">{item.school}</div>
@@ -504,7 +504,7 @@ export default function App() {
           <div className="timeline">
             {EXPERIENCE.map((item, index) => (
               <div key={item.company} className={`timeline-item rv ${index === 1 ? 'rv-d2' : ''} ${index === 2 ? 'rv-d3' : ''}`}>
-                <div className="timeline-dot" />
+                <div className="timeline-node" aria-hidden="true"><KhatimStar size={14} /></div>
                 <article className="timeline-card">
                   <div className="timeline-company">{item.company}</div>
                   <div className="timeline-role">{item.role}</div>
@@ -527,14 +527,14 @@ export default function App() {
               <div key={cert.title} className={`cert-card rv ${index === 1 ? 'rv-d3' : ''} ${index === 2 ? 'rv-d4' : 'rv-d2'}`}>
                 <div className="cert-inner">
                   <div className="cert-front">
-                    <div className="cert-ico">{cert.icon}</div>
+                    <div className="cert-ico"><KhatimStar size={22} /></div>
                     <div className="cert-issuer">{cert.issuer}</div>
                     <div className="cert-title">{cert.title}</div>
                     <p className="cert-copy">{cert.description}</p>
                     <div className="cert-badge">{cert.badge}</div>
                   </div>
                   <div className="cert-back">
-                    <div className="cert-back-ico">🏆</div>
+                    <div className="cert-back-ico"><KhatimStar size={28} /></div>
                     <div className="cert-back-copy">{cert.back}</div>
                   </div>
                 </div>
