@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { useLang } from './contexts/LanguageContext';
@@ -18,9 +18,7 @@ import {
 import CountUp from './components/CountUp';
 import SectionHeader from './components/SectionHeader';
 import SocialLinks from './components/SocialLinks';
-import { KhatimStar, StarDivider, PatternTile } from './components/Zellige';
-import GlazeWall from './components/GlazeWall';
-import MosaicIntro from './components/MosaicIntro';
+import { KhatimStar, StarDivider } from './components/Zellige';
 
 import aboutPortrait from './images/about/Khalil-web.jpg';
 const resumeFile = new URL('./images/about/Khalil_Fraj_CV.docx', import.meta.url).href;
@@ -43,26 +41,11 @@ function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// Neighboring pattern tiles glow when a project tile is hovered; class
-// toggles on siblings, no React state involved.
-function siblingFillers(card) {
-  return [card.previousElementSibling, card.nextElementSibling]
-    .filter((el) => el && el.classList.contains('lattice-filler'));
-}
-function latticeGlow(event) {
-  const card = event.target.closest('.project-card');
-  if (card) siblingFillers(card).forEach((el) => el.classList.add('glow'));
-}
-function latticeUnglow(event) {
-  const card = event.target.closest('.project-card');
-  if (card) siblingFillers(card).forEach((el) => el.classList.remove('glow'));
-}
-
 export default function App() {
   const { t, tp, lang, toggleLang } = useLang();
   const location = useLocation();
   const isHome = location.pathname === '/';
-  const [theme, setTheme] = useState(() => window.localStorage.getItem('portfolio-theme') || 'light');
+  const [theme, setTheme] = useState(() => window.localStorage.getItem('portfolio-theme') || 'dark');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('All');
   const [activeSection, setActiveSection] = useState('hero');
@@ -342,10 +325,9 @@ export default function App() {
       </div>
 
       {isHome ? (<>
-      <MosaicIntro />
       <div id="main-content" className="route-fade">
       <section id="hero" className="hero section">
-        <GlazeWall />
+        <KhatimStar size={520} className="hero-mark" />
         <div className="container hero-grid">
           <div className="hero-copy">
             <div className="hero-ar ha ha-1" lang="ar" dir="rtl">خليل فرج</div>
@@ -427,19 +409,14 @@ export default function App() {
             ))}
           </div>
 
-          <div className="lattice rv rv-d3" onPointerOver={latticeGlow} onPointerOut={latticeUnglow}>
+          <div className="lattice rv rv-d3">
             {filteredProjects.map((project, index) => {
               const slug = project.slug;
               const imgs = tp(project, 'images');
               const featured = activeTab === 'All' && index === 0 && !project.comingSoon;
-              // Filler tiles complete rows on the 6-col grid: featured(4)+f2,
-              // then card pairs (3+3), with a f2+f1 pocket mid-lattice.
-              const fillers = activeTab === 'All'
-                ? { 0: ['f2'], 3: ['f2', 'f1'] }[index] || []
-                : [];
               return (
-                <Fragment key={slug}>
                 <article
+                  key={slug}
                   className={`project-card tile shine ${featured ? 'featured' : ''} ${project.comingSoon ? 'coming-soon' : ''}`}
                 >
                   <div className="project-mock">
@@ -466,12 +443,6 @@ export default function App() {
                     <div className="project-tags">{project.tags.map((tag) => <span key={tag} className="project-badge">{tag}</span>)}</div>
                   </div>
                 </article>
-                {fillers.map((size, i) => (
-                  <div key={`${slug}-f${i}`} className={`lattice-filler ${size}`} aria-hidden="true">
-                    <PatternTile variant={(index + i) % 4} />
-                  </div>
-                ))}
-                </Fragment>
               );
             })}
           </div>

@@ -14,7 +14,7 @@ const en = {
   // Hero
   'hero.badge': '◉ Open to Opportunities',
   'hero.eyebrow': 'Junior Software Engineer',
-  'hero.title': 'Khalil<em>Fraj</em>',
+  'hero.title': 'Khalil <em>Fraj</em>',
   'hero.lead': "Full-Stack & Mobile Developer based in Tunisia, turning ideas into elegant digital products.",
   'hero.view': 'View Projects',
   'hero.touch': 'Get In Touch',
@@ -77,7 +77,7 @@ const en = {
   'contact.phone': 'Phone',
   'contact.location': 'Location',
   'contact.value.location': 'Tunisia 🇹🇳',
-  'contact.form.title': 'new_message.sh',
+  'contact.form.title': 'New message',
   'contact.form.name': 'Your Name',
   'contact.form.name_ph': 'John Doe',
   'contact.form.email': 'Email Address',
@@ -102,7 +102,7 @@ const en = {
   // Palette commands
   'cmd.home': 'Go Home',
   'cmd.about': 'About Me',
-  'cmd.skills': 'Skills Galaxy',
+  'cmd.skills': 'Skills',
   'cmd.projects': 'Projects',
   'cmd.formation': 'Formation',
   'cmd.experience': 'Experience',
@@ -172,7 +172,7 @@ const fr = {
   // Hero
   'hero.badge': '◉ Ouvert aux opportunités',
   'hero.eyebrow': 'Ingénieur logiciel junior',
-  'hero.title': 'Khalil<em>Fraj</em>',
+  'hero.title': 'Khalil <em>Fraj</em>',
   'hero.lead': "Développeur Full-Stack & Mobile basé en Tunisie, transformant des idées en produits numériques élégants.",
   'hero.view': 'Voir les projets',
   'hero.touch': 'Me contacter',
@@ -235,7 +235,7 @@ const fr = {
   'contact.phone': 'Téléphone',
   'contact.location': 'Localisation',
   'contact.value.location': 'Tunisie 🇹🇳',
-  'contact.form.title': 'new_message.sh',
+  'contact.form.title': 'Nouveau message',
   'contact.form.name': 'Votre nom',
   'contact.form.name_ph': 'Jean Dupont',
   'contact.form.email': 'Adresse email',
@@ -260,7 +260,7 @@ const fr = {
   // Palette commands
   'cmd.home': 'Accueil',
   'cmd.about': 'À propos',
-  'cmd.skills': 'Galaxie des compétences',
+  'cmd.skills': 'Compétences',
   'cmd.projects': 'Projets',
   'cmd.formation': 'Formation',
   'cmd.experience': 'Expérience',

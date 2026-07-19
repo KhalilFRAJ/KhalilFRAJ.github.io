@@ -19,7 +19,7 @@ export default class ErrorBoundary extends Component {
       return (
         <div className="container" style={{ padding: '120px 0', textAlign: 'center' }}>
           <h1>Something went wrong</h1>
-          <p style={{ color: 'var(--kohl-soft)', margin: '12px 0 24px' }}>An unexpected error occurred. Please try refreshing the page.</p>
+          <p style={{ color: 'var(--ivory-dim)', margin: '12px 0 24px' }}>An unexpected error occurred. Please try refreshing the page.</p>
           <button className="button primary" onClick={() => window.location.reload()}>Reload Page</button>
         </div>
       );
