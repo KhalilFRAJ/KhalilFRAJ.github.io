@@ -4,6 +4,10 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import App from './App';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/spline-sans-mono';
+import '@fontsource/amiri/arabic-400.css';
 import './styles.css';
 
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
