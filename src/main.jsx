@@ -34,7 +34,7 @@ function NotFound() {
     <main id="main-content" style={{ padding: '120px 0', textAlign: 'center' }}>
       <div className="container">
         <h1>404 — Page Not Found</h1>
-        <p style={{ color: 'var(--text2)', margin: '12px 0 24px' }}>The page you are looking for does not exist or has been moved.</p>
+        <p style={{ color: 'var(--kohl-soft)', margin: '12px 0 24px' }}>The page you are looking for does not exist or has been moved.</p>
         <Link to="/" className="button primary">Back to Home</Link>
       </div>
     </main>

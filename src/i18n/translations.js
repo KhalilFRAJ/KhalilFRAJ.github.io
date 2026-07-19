@@ -40,9 +40,9 @@ const en = {
 
   // Skills
   'skills.tag': 'Technical Skills',
-  'skills.title': 'Skills Galaxy',
-  'skills.sub': 'Drag to orbit · Hover to inspect nodes',
-  'skills.hint': 'Interact with the 3D galaxy above',
+  'skills.title': 'Craft & Stack',
+  'skills.sub': 'The tools I build with — front to back',
+  'skills.hint': '',
 
   // Projects section
   'projects.tag': 'Portfolio',
@@ -198,9 +198,9 @@ const fr = {
 
   // Skills
   'skills.tag': 'Compétences techniques',
-  'skills.title': 'Galaxie des compétences',
-  'skills.sub': 'Faites glisser pour orbiter · Survolez pour inspecter',
-  'skills.hint': 'Interagissez avec la galaxie 3D ci-dessus',
+  'skills.title': 'Savoir-faire & Stack',
+  'skills.sub': 'Les outils avec lesquels je construis — du front au back',
+  'skills.hint': '',
 
   // Projects section
   'projects.tag': 'Portfolio',
